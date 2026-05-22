@@ -1,6 +1,20 @@
 {
   "blogposts": [
     {
+      "blogpostId": 52,
+      "slug": "calvin-on-faith",
+      "title": "Calvin on Faith",
+      "teaser": "TODO: teaser in progress.",
+      "tags": [
+        "Calvin",
+        "faith",
+        "theology"
+      ],
+      "imageUri": "blogpost/calvin-on-faith-book.png",
+      "date": "05-21-2026",
+      "isReady": true
+    },
+    {
       "blogpostId": 51,
       "slug": "isaiah-36-45-biblical-theology-readings",
       "title": "Isaiah 36-45 Biblical Theology Readings",
