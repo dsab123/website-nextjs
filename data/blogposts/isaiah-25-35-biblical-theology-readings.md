@@ -12,6 +12,7 @@ Here are my biblical-theological reflections Isaiah 25 through 35.
 
 You can read the earlier posts in this series here:
 - [Isaiah 36-45](/blog/51/isaiah-36-45-biblical-theology-readings)
+- [Isaiah 46-55](/blog/53/isaiah-46-55-biblical-theology-readings)
 
 ---
 

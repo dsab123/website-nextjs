@@ -12,6 +12,9 @@ Here are my biblical-theological reflections on Isaiah 36 through 45.
 
 You can read the earlier posts in this series here:
 - [Isaiah 25-35](/blog/49/isaiah-25-35-biblical-theology-readings)
+- [Isaiah 46-55](/blog/53/isaiah-46-55-biblical-theology-readings)
+
+---
 
 ### Isaiah 36
 

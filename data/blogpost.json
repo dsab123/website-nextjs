@@ -1,6 +1,20 @@
 {
   "blogposts": [
     {
+      "blogpostId": 53,
+      "slug": "isaiah-46-55-biblical-theology-readings",
+      "title": "Isaiah 46-55 Biblical Theology Readings",
+      "teaser": "I've been working my way through Isaiah.",
+      "tags": [
+        "Isaiah",
+        "theology",
+        "biblical theology"
+      ],
+      "imageUri": "blogpost/isaiah.jpg",
+      "date": "05-24-2026",
+      "isReady": true
+    },
+    {
       "blogpostId": 52,
       "slug": "calvin-on-faith",
       "title": "Calvin on Faith",
