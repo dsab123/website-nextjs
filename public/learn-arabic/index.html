@@ -990,13 +990,35 @@ let playAllIndex = 0;
 /* ===========================
    VOICE SETUP (Web Speech API)
    =========================== */
+// Levantine locales, in priority order: Lebanese, Palestinian, Syrian, Jordanian.
+// Edge (and some other browsers) expose natural/neural online voices for these,
+// which sound far less robotic than the default compact MSA (ar-SA) voice.
+const LEVANTINE_LANGS = ['ar-jo','ar-lb','ar-ps','ar-sy'];
+
+function scoreVoice(v){
+  const lang = (v.lang || '').toLowerCase();
+  const name = (v.name || '').toLowerCase();
+  if (!lang.startsWith('ar')) return -1;
+  let score = 0;
+  // Big win for a Levantine locale (Lebanese highest)
+  const idx = LEVANTINE_LANGS.indexOf(lang);
+  if (idx !== -1) score += 100 - idx * 5;
+  else score += 5; // any other Arabic locale as fallback
+  // Natural / neural / online voices sound dramatically less robotic
+  if (/natural|neural|online|premium|enhanced|siri/.test(name)) score += 40;
+  // Penalize the obviously robotic compact engines
+  if (/compact|eloquence/.test(name)) score -= 25;
+  return score;
+}
+
 function loadArabicVoice(){
   const voices = speechSynthesis.getVoices();
-  // Try to find an Arabic voice — prefer specific dialects if available
-  arabicVoice = voices.find(v => v.lang === 'ar-SA')
-             || voices.find(v => v.lang === 'ar-EG')
-             || voices.find(v => v.lang.startsWith('ar'))
-             || null;
+  let best = null, bestScore = -1;
+  for (const v of voices){
+    const s = scoreVoice(v);
+    if (s > bestScore){ bestScore = s; best = v; }
+  }
+  arabicVoice = best;
 }
 if ('speechSynthesis' in window) {
   loadArabicVoice();
@@ -1007,10 +1029,12 @@ function speakArabic(text){
   if (!('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = 'ar-SA';
+  // Match the utterance lang to the chosen voice so we don't force MSA (ar-SA)
+  // onto a Levantine voice; default to Lebanese if nothing is loaded yet.
+  u.lang = arabicVoice ? arabicVoice.lang : 'ar-LB';
   if (arabicVoice) u.voice = arabicVoice;
-  u.rate = 0.75;   // slow for kids
-  u.pitch = 1.1;
+  u.rate = 0.8;    // slow for kids, but not so slow it sounds robotic
+  u.pitch = 1.0;   // neutral pitch reads more natural than the old 1.1
   u.volume = 1;
 
   const playBtn = document.getElementById('playBtn');
